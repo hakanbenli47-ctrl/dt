@@ -3,9 +3,9 @@ import { useState, useEffect } from "react"
 import { motion } from "framer-motion"
 import { FaWhatsapp } from "react-icons/fa"
 import { themes } from "@/theme/themes"
-
+import { siteData } from "@/data/site"
 export default function Home() {
-const theme = themes.soft
+const theme = themes.kuafor
 
   const [scrolled, setScrolled] = useState(false)
 
@@ -43,65 +43,62 @@ useEffect(() => {
 
 {/* HEADER */}
 <header
-  style={{
-    background: scrolled ? theme.bgSoft + "cc" : "transparent",
-    borderBottom: scrolled ? `1px solid ${theme.primary}20` : "none",
-    backdropFilter: "blur(12px)"
-  }}
-  className="fixed top-0 w-full z-50 transition-all duration-300"
+  className={`fixed top-0 w-full z-50 transition-all duration-300 backdrop-blur-md ${
+   scrolled
+  ? "bg-black/70 backdrop-blur-xl border-b border-white/10"
+  : "bg-black/30 backdrop-blur-md"
+  }`}
 >
   <div className="max-w-7xl mx-auto flex justify-between items-center px-6 py-4">
 
     {/* LOGO */}
     <div className="leading-tight">
-      <h1
-        style={{ color: theme.text }}
-        className="font-bold text-lg tracking-widest"
-      >
-        Dönüş Tan
+      <h1 className="heading text-white font-bold text-lg tracking-widest">
+        {siteData.genel.isim}
       </h1>
 
-      <p
-        style={{ color: theme.text + "80" }}
-        className="text-xs tracking-[0.25em]"
-      >
-        Coiffure & Beauty
+     <p className="text-soft text-xs tracking-[0.25em]">
+        {siteData.genel.altBaslik}
       </p>
     </div>
 
     {/* MENU */}
-    <nav
-      style={{ color: theme.text }}
-      className="hidden md:flex gap-8 text-xs uppercase tracking-widest"
-    >
-      <a href="#hizmetler" className="hover:opacity-70 transition">Hizmetler</a>
-      <a href="#galeri" className="hover:opacity-70 transition">Galeri</a>
-      <a href="#yorumlar" className="hover:opacity-70 transition">Yorumlar</a>
+   <nav className="hidden md:flex gap-8 text-xs uppercase tracking-widest text-main">
+     {siteData.menu.map((item: any, i: number) => (
+        <a
+          key={i}
+          href={item.link}
+          className="hover:opacity-70 transition"
+        >
+          {item.label}
+        </a>
+      ))}
     </nav>
 
     {/* ACTIONS */}
     <div className="flex items-center gap-3">
 
       {/* WHATSAPP */}
-      <a
-        href="https://wa.me/905342674798"
-        style={{
-          border: `1px solid ${theme.primary}`,
-          color: theme.primary
-        }}
-        className="w-10 h-10 flex items-center justify-center rounded-full hover:scale-105 hover:opacity-80 transition"
-      >
+     <a
+  href={`https://wa.me/${siteData.iletisim.whatsapp}`}
+  style={{
+    background: theme.primary,
+    color: "#fff",
+    boxShadow: `0 0 20px ${theme.primary}80`
+  }}
+  className="w-10 h-10 flex items-center justify-center rounded-full hover:scale-110 transition"
+>
         <FaWhatsapp />
       </a>
 
       {/* CTA */}
       <a
-        href="tel:905342674798"
+        href={`tel:${siteData.iletisim.telefon}`}
         style={{
           background: theme.primary,
           color: "#fff"
         }}
-        className="px-5 py-2 rounded-lg text-sm font-semibold shadow-md hover:opacity-90 hover:scale-105 transition"
+     className="btn-primary px-5 py-2 rounded-xl font-semibold tracking-wide shadow-lg hover:scale-105 hover:opacity-90 transition text-sm"
       >
         Randevu Al
       </a>
@@ -112,16 +109,16 @@ useEffect(() => {
 </header>
 
 {/* HERO */}
-<section className="relative h-screen flex items-center justify-center text-center px-6 overflow-hidden">
+<section className="relative min-h-screen flex items-center px-6 overflow-hidden">
 
   {/* BACKGROUND */}
   <div className="absolute inset-0 z-0">
     <motion.img
-      src="/salon1.jpg"
+      src={siteData.hero.arkaPlan}
       initial={{ scale: 1 }}
       animate={{ scale: 1.1 }}
       transition={{ duration: 20, ease: "linear", repeat: Infinity, repeatType: "reverse" }}
-      className="w-full h-full object-cover opacity-70"
+      className="w-full h-full object-cover opacity-90"
     />
 
     <div
@@ -137,148 +134,315 @@ useEffect(() => {
     initial={{ opacity: 0, y: 40 }}
     animate={{ opacity: 1, y: 0 }}
     transition={{ duration: 1 }}
-    className="relative z-30 max-w-2xl"
+    className="relative z-30 max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center"
   >
 
-    {/* BAŞLIK */}
-    <motion.h1
-      initial={{ opacity: 0, y: 30 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.2, duration: 0.8 }}
-      style={{ color: theme.text }}
-      className="text-5xl md:text-7xl font-bold"
-    >
-      Dönüş Tan Coiffure & Beauty
-    </motion.h1>
+    {/* 🔴 SOL TARAF */}
+    <div>
 
-    {/* AÇIKLAMA */}
-    <motion.p
-      initial={{ opacity: 0, y: 30 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.4, duration: 0.8 }}
-      style={{ color: theme.text + "cc" }}
-      className="mt-6 text-lg"
-    >
-      Tokat’ta herkes saç keser…<br />
-      <span style={{ color: theme.primary }}>
-        Biz sana yakışanı tasarlarız.
-      </span>
-    </motion.p>
-
-    {/* BUTONLAR */}
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.6, duration: 0.8 }}
-      className="mt-10 flex gap-4 justify-center"
-    >
-
-      <a
-        href="tel:905342674798"
-        style={{ background: theme.primary, color: "#fff" }}
-        className="px-8 py-4 rounded-lg shadow-lg hover:opacity-90 transition"
-      >
-        Hemen Ara
-      </a>
-
-      <a
-        href="https://wa.me/905342674798"
+      <motion.h1
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.2, duration: 0.8 }}
         style={{
-          border: `1px solid ${theme.primary}`,
-          color: theme.primary
+          color: theme.text,
+          fontFamily: "'Playfair Display', serif"
         }}
-        className="px-8 py-4 rounded-lg hover:opacity-80 transition"
+        className="text-5xl md:text-7xl font-bold tracking-tight leading-tight"
       >
-        WhatsApp
-      </a>
+        {siteData.hero.baslik}
+      </motion.h1>
 
-    </motion.div>
+      <div
+        style={{ background: theme.primary + "40" }}
+        className="absolute blur-[120px] w-[400px] h-[200px] left-0 top-10 rounded-full"
+      />
 
+      <motion.p
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.4, duration: 0.8 }}
+        style={{ color: theme.text + "cc" }}
+        className="mt-6 text-lg md:text-xl leading-relaxed"
+      >
+        {siteData.hero.aciklama}<br />
+        <span style={{ color: theme.primary }}>
+          {siteData.hero.vurgu}
+        </span>
+      </motion.p>
+
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.6, duration: 0.8 }}
+        className="mt-10 flex gap-4"
+      >
+
+        <a
+          href={`tel:${siteData.iletisim.telefon}`}
+          style={{ background: theme.primary, color: "#fff" }}
+          className="px-8 py-4 rounded-xl font-semibold shadow-lg hover:scale-105 transition"
+        >
+          {siteData.hero.buton1}
+        </a>
+
+        <a
+          href={`https://wa.me/${siteData.iletisim.whatsapp}`}
+          style={{
+            border: `1px solid ${theme.primary}`,
+            color: theme.primary
+          }}
+          className="px-8 py-4 rounded-xl font-semibold hover:scale-105 transition"
+        >
+          {siteData.hero.buton2}
+        </a>
+
+      </motion.div>
+
+    </div>
+
+    {/* 🔵 SAĞ TARAF */}
+    <div className="relative hidden md:block">
+
+      <img
+        src={siteData.hero.arkaPlan}
+        className="rounded-2xl shadow-2xl object-cover w-full h-[500px]"
+      />
+
+      <div
+        style={{ background: theme.glow }}
+        className="absolute -bottom-10 -right-10 w-[200px] h-[200px] blur-[120px] rounded-full"
+      />
+
+    </div>
+
+  </motion.div>
+
+  {/* AŞAĞI OK */}
+  <motion.div
+    animate={{ y: [0, 10, 0] }}
+    transition={{ repeat: Infinity, duration: 1.2 }}
+    className="absolute bottom-8 left-1/2 -translate-x-1/2 z-30"
+  >
+    <a href="#hizmetler" className="flex flex-col items-center group">
+
+      <span
+        style={{ color: theme.text }}
+        className="text-xs tracking-widest mb-2 opacity-70"
+      >
+        Kaydır
+      </span>
+
+      <svg
+        style={{ color: theme.primary }}
+        className="w-8 h-8"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        viewBox="0 0 24 24"
+      >
+        <path d="M19 9l-7 7-7-7" />
+      </svg>
+
+    </a>
   </motion.div>
 
 </section>
 
 {/* STATS */}
-<section style={{ background: theme.bgSoft }} className="py-20 px-6 reveal">
-<div className="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-{[
-["10.000+", "Müşteri"],
-["21+", "Yıl"],
-["100%", "Memnuniyet"],
-["20+", "Hizmet"],
-].map((item, i) => (
-<div key={i} className="bg-white/10 p-6 rounded-xl border border-white/10">
-<h3 style={{ color: theme.primary }} className="text-2xl font-bold">{item[0]}</h3>
-<p className="text-sm" style={{ color: theme.text }}>{item[1]}</p>
-</div>
-))}
-</div>
-</section>
-
-{/* SERVICES */}
-<section id="hizmetler" className="py-24 px-6 reveal">
-<div className="max-w-6xl mx-auto">
-
-<h2 style={{ color: theme.primary }} className="text-3xl font-bold text-center mb-12">
-Hizmetlerimiz
-</h2>
-
-<div className="grid md:grid-cols-3 gap-6">
-{[
-{title:"Saç Kesimi",desc:"Yüz tipinize ve tarzınıza özel kesimler"},
-{title:"Boya & Ombre",desc:"Doğal geçişli renkler"},
-{title:"Gelin Saçı",desc:"Özel gün tasarımları"},
-{title:"Keratin",desc:"Onarıcı bakım"},
-{title:"Styling",desc:"Profesyonel şekillendirme"},
-{title:"Onarım",desc:"Derin bakım"}
-].map((item,i)=>(
-<motion.div key={i} whileHover={{ scale: 1.05 }}
-style={{ border:`1px solid ${theme.primary}20` }}
-className="p-6 rounded-xl">
-<h3 className="font-semibold mb-2">{item.title}</h3>
-<p className="text-sm" style={{ color: theme.text }}>{item.desc}</p>
-</motion.div>
-))}
-</div>
-
-</div>
-</section>
-
-
-      {/* İŞLETME SAHİBİ */}
-     <section
-  style={{ background: theme.bgSoft }}
-  className="py-24 px-6 reveal"
+<section
+  className="-mt-24 px-6 relative z-40 reveal"
 >
-  <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+  <div className="max-w-7xl mx-auto">
 
-    <div className="relative">
-      <img
-        src="/person1.jpg"
-        className="rounded-2xl shadow-xl object-cover w-full h-[450px]"
-      />
-      <div
-        style={{ background: theme.primary + "20" }}
-        className="absolute -bottom-10 -left-10 w-[200px] h-[200px] blur-[100px] rounded-full"
-      />
+    <div
+      style={{
+        background: theme.bg,
+        boxShadow: "0 40px 120px rgba(0,0,0,0.1)",
+        border: `1px solid ${theme.primary}15`
+      }}
+      className="grid grid-cols-2 md:grid-cols-4 gap-6 rounded-3xl p-6 md:p-10 backdrop-blur-xl"
+    >
+
+      {siteData.stats.map((item: any, i: number) => (
+        <div
+          key={i}
+          className="relative p-6 rounded-2xl transition duration-300 hover:scale-105 hover:-translate-y-1 group"
+          style={{
+            background: "rgba(255,255,255,0.6)",
+            border: `1px solid ${theme.primary}20`,
+            boxShadow: "0 10px 30px rgba(0,0,0,0.08)"
+          }}
+        >
+
+          {/* glow hover */}
+          <div
+            className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition duration-300"
+            style={{
+              background: `linear-gradient(120deg, transparent, ${theme.glow}, transparent)`
+            }}
+          />
+
+          <h3
+            style={{ color: theme.primary }}
+            className="text-3xl md:text-4xl font-bold mb-2 relative z-10"
+          >
+            {item.deger}
+          </h3>
+
+          <p
+            className="text-sm md:text-base mb-1 relative z-10"
+            style={{ color: theme.text }}
+          >
+            {item.label}
+          </p>
+
+          <p
+            className="text-xs leading-relaxed relative z-10"
+            style={{ color: theme.text + "99" }}
+          >
+            {item.aciklama}
+          </p>
+
+        </div>
+      ))}
+
     </div>
 
-    <div>
+  </div>
+</section>
+{/* SERVICES */}
+<section id="hizmetler" className="py-32 px-6 reveal">
+  <div className="max-w-7xl mx-auto">
+
+    {/* BAŞLIK */}
+    <div className="text-center mb-16">
+
       <h2
         style={{ color: theme.primary }}
-        className="text-3xl font-bold mb-4"
+        className="heading text-3xl md:text-5xl font-bold tracking-tight"
       >
-        Dönüş Tan
+        {siteData.hizmetlerMeta.baslik}
       </h2>
 
       <p
-        style={{ color: theme.text }}
-        className="text-sm"
+        style={{ color: theme.text + "99" }}
+        className="mt-4 max-w-xl mx-auto text-sm md:text-base"
       >
-        Tokat’da hizmet veren Dönüş Tan Coiffure & Beauty’nun kurucusu olan 
-        Dönüş Tan, modern saç tasarımını kişiye özel dokunuşlarla birleştirir.
-        Her müşteri için özel stil oluşturur ve fark yaratır.
+        {siteData.hizmetlerMeta.aciklama}
       </p>
+
+    </div>
+
+    {/* GRID */}
+    <div className="grid md:grid-cols-3 gap-8">
+
+      {siteData.hizmetler.map((item: any, i: number) => (
+        <motion.div
+          key={i}
+          whileHover={{ y: -8 }}
+          className="group relative p-8 rounded-3xl transition duration-300"
+          style={{
+            background: theme.card,
+            border: `1px solid ${theme.primary}20`,
+            boxShadow: "0 20px 60px rgba(0,0,0,0.08)"
+          }}
+        >
+
+          {/* glow hover */}
+          <div
+            className="absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition duration-500"
+            style={{
+              background: `linear-gradient(120deg, transparent, ${theme.glow}, transparent)`
+            }}
+          />
+
+          <div className="relative z-10">
+
+            <h3
+              style={{ color: theme.primary }}
+              className="heading text-xl font-semibold mb-3"
+            >
+              {item.title}
+            </h3>
+
+            <p
+              className="text-sm leading-relaxed"
+              style={{ color: theme.text + "cc" }}
+            >
+              {item.desc}
+            </p>
+
+            {/* ALT ÇİZGİ */}
+            <div
+              className="mt-6 h-[2px] w-10 group-hover:w-20 transition-all duration-300"
+              style={{ background: theme.primary }}
+            />
+
+          </div>
+
+        </motion.div>
+      ))}
+
+    </div>
+
+  </div>
+</section>
+
+      {/* İŞLETME SAHİBİ */}
+    <section
+  style={{ background: theme.bgSoft }}
+  className="py-32 px-6 reveal"
+>
+  <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+
+    {/* GÖRSEL */}
+    <div className="relative group">
+
+      <img
+        src={siteData.about.gorsel}
+        className="rounded-3xl shadow-2xl object-cover w-full h-[500px] transition duration-700 group-hover:scale-105"
+      />
+
+      {/* glow */}
+      <div
+        style={{ background: theme.glow }}
+        className="absolute -bottom-10 -left-10 w-[220px] h-[220px] blur-[120px] rounded-full"
+      />
+
+      {/* üst parlama */}
+      <div
+        className="absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition duration-500"
+        style={{
+          background: `linear-gradient(120deg, transparent, ${theme.glow}, transparent)`
+        }}
+      />
+
+    </div>
+
+    {/* METİN */}
+    <div>
+
+      <h2
+        style={{ color: theme.primary }}
+        className="heading text-3xl md:text-5xl font-bold tracking-tight mb-6"
+      >
+        {siteData.about.isim}
+      </h2>
+
+      <p
+        style={{ color: theme.text + "cc" }}
+        className="text-base md:text-lg leading-relaxed mb-8"
+      >
+        {siteData.about.aciklama}
+      </p>
+
+      {/* ALT HİGHLIGHT */}
+      <div
+        style={{ background: theme.primary }}
+        className="h-[3px] w-16 rounded-full"
+      />
+
     </div>
 
   </div>
@@ -286,91 +450,82 @@ className="p-6 rounded-xl">
 {/* HAKKIMIZDA / NEDEN BİZ */}
 <section
   style={{ background: theme.bgSoft }}
-  className="py-24 px-6 reveal"
+  className="py-32 px-6 reveal"
 >
-  <div className="max-w-6xl mx-auto">
+  <div className="max-w-7xl mx-auto">
 
     {/* BAŞLIK */}
-    <div className="text-center mb-16">
+    <div className="text-center mb-20">
       <h2
         style={{ color: theme.primary }}
-        className="text-3xl font-bold mb-4"
+        className="heading text-3xl md:text-5xl font-bold tracking-tight"
       >
-        Neden Dönüş Tan Coiffure & Beauty
+        {siteData.nedenBiz.baslik}
       </h2>
 
       <p
-        style={{ color: theme.text }}
-        className="max-w-xl mx-auto"
+        style={{ color: theme.text + "99" }}
+        className="max-w-xl mx-auto mt-4 text-sm md:text-base"
       >
-        Sadece saç kesimi değil, sana özel bir stil deneyimi sunuyoruz.
+        {siteData.nedenBiz.aciklama}
       </p>
     </div>
 
-    {/* 3 KART */}
-<div className="grid md:grid-cols-3 gap-6">
+    {/* KARTLAR */}
+    <div className="grid md:grid-cols-3 gap-8">
 
-  {/* 1 */}
-  <div
-    style={{
-      background: theme.bg,
-      border: `1px solid ${theme.primary}20`
-    }}
-    className="p-6 rounded-xl text-center shadow-md transition hover:shadow-lg"
-  >
-    <h3
-      style={{ color: theme.primary }}
-      className="font-semibold mb-3"
-    >
-      Kişiye Özel Tasarım
-    </h3>
+      {siteData.nedenBiz.maddeler.map((item: any, i: number) => (
+        <div
+          key={i}
+          className="group relative p-8 rounded-3xl transition duration-300 hover:-translate-y-2"
+          style={{
+            background: theme.card,
+            border: `1px solid ${theme.primary}20`,
+            boxShadow: "0 20px 60px rgba(0,0,0,0.08)"
+          }}
+        >
 
-    <p style={{ color: theme.text + "cc" }} className="text-sm">
-      Yüz hatlarına ve tarzına göre özel kesim ve tasarım uygulanır.
-    </p>
-  </div>
+          {/* glow hover */}
+          <div
+            className="absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition duration-500"
+            style={{
+              background: `linear-gradient(120deg, transparent, ${theme.glow}, transparent)`
+            }}
+          />
 
-  {/* 2 */}
-  <div
-    style={{
-      background: theme.bg,
-      border: `1px solid ${theme.primary}20`
-    }}
-    className="p-6 rounded-xl text-center shadow-md transition hover:shadow-lg"
-  >
-    <h3
-      style={{ color: theme.primary }}
-      className="font-semibold mb-3"
-    >
-      Profesyonel Deneyim
-    </h3>
+          <div className="relative z-10 text-center">
 
-    <p style={{ color: theme.text + "cc" }} className="text-sm">
-      Yılların deneyimiyle modern teknikler bir araya gelir.
-    </p>
-  </div>
+            {/* SAHTE İKON (circle) */}
+            <div
+              style={{ background: theme.primary + "20" }}
+              className="w-14 h-14 mx-auto mb-6 rounded-full flex items-center justify-center"
+            >
+              <div
+                style={{ background: theme.primary }}
+                className="w-6 h-6 rounded-full"
+              />
+            </div>
 
-  {/* 3 */}
-  <div
-    style={{
-      background: theme.bg,
-      border: `1px solid ${theme.primary}20`
-    }}
-    className="p-6 rounded-xl text-center shadow-md transition hover:shadow-lg"
-  >
-    <h3
-      style={{ color: theme.primary }}
-      className="font-semibold mb-3"
-    >
-      %100 Memnuniyet
-    </h3>
+            <h3
+              style={{ color: theme.primary }}
+              className="heading text-xl font-semibold mb-3"
+            >
+              {item.title}
+            </h3>
 
-    <p style={{ color: theme.text + "cc" }} className="text-sm">
-      Her müşterinin mutlu ayrılması bizim için en önemli kriterdir.
-    </p>
-  </div>
+            <p
+              style={{ color: theme.text + "cc" }}
+              className="text-sm leading-relaxed"
+            >
+              {item.desc}
+            </p>
 
-</div>
+          </div>
+
+        </div>
+      ))}
+
+    </div>
 
   </div>
 </section>
@@ -378,45 +533,63 @@ className="p-6 rounded-xl">
 <section
   id="galeri"
   style={{ background: theme.bg }}
-  className="py-24 px-6 reveal"
+  className="py-32 px-6 reveal"
 >
-  <div className="max-w-6xl mx-auto">
+  <div className="max-w-7xl mx-auto">
 
     {/* BAŞLIK */}
-    <div className="text-center mb-16">
+    <div className="text-center mb-20">
       <h2
         style={{ color: theme.primary }}
-        className="text-3xl font-bold mb-4"
+        className="heading text-3xl md:text-5xl font-bold tracking-tight"
       >
-        Çalışmalarımız
+        {siteData.galeri.baslik}
       </h2>
 
       <p
-        style={{ color: theme.text }}
-        className="max-w-xl mx-auto"
+        style={{ color: theme.text + "99" }}
+        className="max-w-xl mx-auto mt-4 text-sm md:text-base"
       >
-        Gerçek müşterilerimizden örnek saç tasarımları
+        {siteData.galeri.aciklama}
       </p>
     </div>
 
     {/* GRID */}
-    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+    <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
 
-      {[1,2,3,4,5,6,7,8].map((i) => (
+      {siteData.galeri.gorseller.map((src: string, i: number) => (
         <div
           key={i}
-          className="relative overflow-hidden rounded-xl group"
+          className="group relative overflow-hidden rounded-2xl"
         >
+
+          {/* GÖRSEL */}
           <img
-            src={`/gorsel${i}.jpg`}
-            className="w-full h-40 object-cover transition duration-500 group-hover:scale-110"
+            src={src}
+            className="w-full h-52 md:h-64 object-cover transition duration-700 group-hover:scale-110"
           />
 
-          {/* overlay */}
+          {/* KARARTMA */}
           <div
-            style={{ background: theme.primary + "33" }}
-            className="absolute inset-0 opacity-0 group-hover:opacity-100 transition"
-          ></div>
+            className="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-500"
+            style={{
+              background: "linear-gradient(to top, rgba(0,0,0,0.4), transparent)"
+            }}
+          />
+
+          {/* GLOW */}
+          <div
+            className="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-500"
+            style={{
+              background: `linear-gradient(120deg, transparent, ${theme.glow}, transparent)`
+            }}
+          />
+
+          {/* HOVER ÇERÇEVE */}
+          <div
+            className="absolute inset-0 border opacity-0 group-hover:opacity-100 transition duration-500 rounded-2xl"
+            style={{ borderColor: theme.primary }}
+          />
 
         </div>
       ))}
@@ -426,135 +599,154 @@ className="p-6 rounded-xl">
   </div>
 </section>
       {/* YORUMLAR */}
-    <section
+ <section
   id="yorumlar"
   style={{ background: theme.bgSoft }}
-  className="py-24 px-6 reveal"
+  className="py-32 px-6 reveal"
 >
-  <div className="max-w-6xl mx-auto">
+  <div className="max-w-7xl mx-auto">
 
     {/* BAŞLIK */}
-    <div className="text-center mb-16">
+    <div className="text-center mb-20">
       <h2
         style={{ color: theme.primary }}
-        className="text-3xl font-bold mb-4"
+        className="heading text-3xl md:text-5xl font-bold tracking-tight"
       >
-        Müşteri Yorumları
+        {siteData.yorumlar.baslik}
       </h2>
 
-      <div className="flex justify-center items-center gap-2 text-lg">
+      <div className="flex justify-center items-center gap-2 text-lg mt-4">
         <span style={{ color: theme.primary }}>★★★★★</span>
 
         <span
           style={{ color: theme.text }}
           className="text-sm ml-2"
         >
-          4.9 / 5 Google
+          {siteData.yorumlar.puan}
         </span>
       </div>
     </div>
 
     {/* YORUMLAR */}
-    <div className="grid md:grid-cols-3 gap-6">
-      {[
-        { 
-          name: "Ayşe K.", 
-          yorum: "Saç rengim tam istediğim gibi oldu. Önceden çok yıpranmıştı ama işlemden sonra daha sağlıklı duruyor, gerçekten içime sindi." 
-        },
-        { 
-          name: "Elif D.", 
-          yorum: "Uzun zamandır böyle düzgün bir kesim yaptırmamıştım. Hem hızlıydı hem de tam tarif ettiğim gibi oldu." 
-        },
-        { 
-          name: "Zeynep T.", 
-          yorum: "Düğünüm için saç ve makyaj yaptırdım, gün boyu hiç bozulmadı. Fotoğraflarda da çok güzel çıktı." 
-        },
-        { 
-          name: "Merve A.", 
-          yorum: "İlk kez geldim ama çalışanlar çok ilgiliydi. Ne istediğimi anlayıp ona göre yönlendirdiler." 
-        },
-        { 
-          name: "Cansu Y.", 
-          yorum: "Fiyat performans olarak bence gayet iyi. Hem kaliteli iş çıkıyor hem de gereksiz işlem önermiyorlar." 
-        },
-        { 
-          name: "Selin G.", 
-          yorum: "Saçım ince telli olduğu için hep zorlanıyordum ama burada gerçekten güzel bir şekil verdiler." 
-        }
-      ].map((item, i) => (
+    <div className="grid md:grid-cols-3 gap-8">
+
+      {siteData.yorumlar.liste.map((item: any, i: number) => (
         <div
           key={i}
+          className="group relative p-8 rounded-3xl transition duration-300 hover:-translate-y-2"
           style={{
-            background: theme.bg,
-            border: `1px solid ${theme.primary}20`
+            background: theme.card,
+            border: `1px solid ${theme.primary}20`,
+            boxShadow: "0 20px 60px rgba(0,0,0,0.08)"
           }}
-          className="p-6 rounded-xl shadow-md hover:shadow-lg transition"
         >
-          <div className="flex justify-between mb-3">
-            <h4 style={{ color: theme.text }}>{item.name}</h4>
 
-            <span style={{ color: theme.primary }}>
-              ★★★★★
-            </span>
+          {/* glow hover */}
+          <div
+            className="absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition duration-500"
+            style={{
+              background: `linear-gradient(120deg, transparent, ${theme.glow}, transparent)`
+            }}
+          />
+
+          <div className="relative z-10">
+
+            {/* ÜST */}
+            <div className="flex justify-between items-center mb-4">
+
+              <h4
+                style={{ color: theme.text }}
+                className="font-semibold"
+              >
+                {item.name}
+              </h4>
+
+              <span style={{ color: theme.primary }}>
+                ★★★★★
+              </span>
+
+            </div>
+
+            {/* YORUM */}
+            <p
+              style={{ color: theme.text + "cc" }}
+              className="text-sm leading-relaxed"
+            >
+              {item.yorum}
+            </p>
+
+            {/* ALT DETAY */}
+            <div
+              className="mt-6 h-[2px] w-10 group-hover:w-20 transition-all duration-300"
+              style={{ background: theme.primary }}
+            />
+
           </div>
 
-          <p style={{ color: theme.text + "cc" }} className="text-sm">
-            {item.yorum}
-          </p>
         </div>
       ))}
+
     </div>
 
   </div>
 </section>
-
       {/* CTA */}
-     <section
+  <section
   style={{
     background: `linear-gradient(to bottom, ${theme.bg}, ${theme.bgSoft})`
   }}
-  className="py-24 text-center reveal"
+  className="py-24 text-center reveal flex flex-col items-center gap-8"
 >
   <h2
     style={{ color: theme.primary }}
-    className="text-3xl font-bold mb-4"
+    className="heading text-3xl md:text-4xl font-bold tracking-tight"
   >
-    Yeni tarzına hazır mısın?
+    {siteData.cta.baslik}
   </h2>
 
   <a
-    href="tel:905342674798"
+    href={`tel:${siteData.iletisim.telefon}`}
     style={{
       background: theme.primary,
       color: "#fff"
     }}
-    className="px-10 py-4 rounded-lg hover:scale-105 transition shadow-lg"
+    className="px-10 py-4 rounded-xl font-semibold tracking-wide shadow-lg transition hover:scale-105"
   >
-    Randevu Al
+    {siteData.cta.buton}
   </a>
 </section>
 
       {/* FOOTER */}
-      <footer
+    <footer
+  className="relative py-24 px-6 overflow-hidden"
   style={{
     background: theme.bg,
     borderTop: `1px solid ${theme.primary}20`
   }}
-  className="py-20 px-6"
 >
-  <div className="max-w-7xl mx-auto grid md:grid-cols-4 gap-12">
+
+  {/* GLOW ARKA PLAN */}
+  <div
+    style={{ background: theme.glow }}
+    className="absolute inset-0 blur-[120px] opacity-30"
+  />
+
+  <div className="relative max-w-7xl mx-auto grid md:grid-cols-4 gap-12">
 
     {/* LOGO */}
     <div>
       <h3
         style={{ color: theme.primary }}
-        className="text-2xl font-bold mb-4"
+        className="heading text-xl font-semibold mb-4"
       >
-        Dönüş Tan Coiffure & Beauty
+        {siteData.genel.isim}
       </h3>
 
-      <p style={{ color: theme.text }}>
-        Tokat’da profesyonel saç tasarımı.
+      <p
+        style={{ color: theme.text + "cc" }}
+        className="text-sm leading-relaxed"
+      >
+        {siteData.footer.aciklama}
       </p>
     </div>
 
@@ -564,16 +756,20 @@ className="p-6 rounded-xl">
         style={{ color: theme.primary }}
         className="text-sm mb-4"
       >
-        Menü
+        {siteData.footer.menuBaslik}
       </h4>
 
-      <div
-        style={{ color: theme.text }}
-        className="flex flex-col gap-2 text-sm"
-      >
-        <a href="#hizmetler" className="hover:text-pink-400 transition">Hizmetler</a>
-        <a href="#galeri" className="hover:text-pink-400 transition">Galeri</a>
-        <a href="#yorumlar" className="hover:text-pink-400 transition">Yorumlar</a>
+      <div className="flex flex-col gap-3 text-sm">
+        {siteData.menu.map((item: any, i: number) => (
+          <a
+            key={i}
+            href={item.link}
+            style={{ color: theme.text }}
+            className="hover:translate-x-1 transition duration-200"
+          >
+            {item.label}
+          </a>
+        ))}
       </div>
     </div>
 
@@ -583,17 +779,43 @@ className="p-6 rounded-xl">
         style={{ color: theme.primary }}
         className="text-sm mb-4"
       >
-        İletişim
+        {siteData.footer.iletisimBaslik}
       </h4>
 
-      <div
-        style={{ color: theme.text }}
-        className="flex flex-col gap-2 text-sm"
-      >
-        <a href="tel:905342674798">0534 267 47 98</a>
-        <a href="https://wa.me/905342674798">WhatsApp</a>
-        <a href="https://www.google.com/maps/search/Bosna%204.%20Sk.%2010A%2C%2060100%20Tokat%2C%20Tokat%20Merkez%20T%C3%BCrkiye/@40.3337,36.5481,17z?hl=tr">Harita</a>
-        <a href="https://www.instagram.com/d.t_coiffure_beauty?igsh=b2l5aGg1Mm52bmY2">Instagram</a>
+      <div className="flex flex-col gap-3 text-sm">
+
+        <a
+          href={`tel:${siteData.iletisim.telefon}`}
+          style={{ color: theme.text }}
+          className="hover:opacity-70 transition"
+        >
+          {siteData.iletisim.telefon}
+        </a>
+
+        <a
+          href={`https://wa.me/${siteData.iletisim.whatsapp}`}
+          style={{ color: theme.text }}
+          className="hover:opacity-70 transition"
+        >
+          WhatsApp
+        </a>
+
+        <a
+          href={siteData.footer.harita}
+          style={{ color: theme.text }}
+          className="hover:opacity-70 transition"
+        >
+          Harita
+        </a>
+
+        <a
+          href={siteData.footer.instagram}
+          style={{ color: theme.text }}
+          className="hover:opacity-70 transition"
+        >
+          Instagram
+        </a>
+
       </div>
     </div>
 
@@ -607,12 +829,13 @@ className="p-6 rounded-xl">
       </h4>
 
       <a
-        href="tel:905342674798"
+        href={`tel:${siteData.iletisim.telefon}`}
         style={{
-          border: `1px solid ${theme.primary}`,
-          color: theme.primary
+          background: theme.primary,
+          color: "#fff",
+          boxShadow: `0 10px 30px ${theme.glow}`
         }}
-        className="px-8 py-4 rounded-lg hover:scale-105 transition inline-block"
+        className="px-8 py-4 rounded-2xl font-semibold tracking-wide inline-block transition hover:scale-105 hover:opacity-90"
       >
         Randevu Al
       </a>
@@ -623,10 +846,11 @@ className="p-6 rounded-xl">
   {/* ALT */}
   <div
     style={{ color: theme.text + "99" }}
-    className="text-center mt-10 text-xs"
+    className="text-center mt-16 text-xs"
   >
-    © 2026 Dönüş Tan Coiffure & Beauty
+    {siteData.footer.copyright}
   </div>
+
 </footer>
     </main>
   )
