@@ -109,7 +109,7 @@ useEffect(() => {
 </header>
 
 {/* HERO */}
-<section className="relative min-h-screen flex items-center px-6 overflow-hidden">
+<section className="relative min-h-screen flex items-center px-4 md:px-6 overflow-hidden">
 
   {/* BACKGROUND */}
   <div className="absolute inset-0 z-0">
@@ -118,7 +118,7 @@ useEffect(() => {
       initial={{ scale: 1 }}
       animate={{ scale: 1.1 }}
       transition={{ duration: 20, ease: "linear", repeat: Infinity, repeatType: "reverse" }}
-      className="w-full h-full object-cover opacity-90"
+      className="w-full h-full object-cover opacity-80"
     />
 
     <div
@@ -134,11 +134,11 @@ useEffect(() => {
     initial={{ opacity: 0, y: 40 }}
     animate={{ opacity: 1, y: 0 }}
     transition={{ duration: 1 }}
-    className="relative z-30 max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center"
+    className="relative z-30 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12 items-center"
   >
 
     {/* 🔴 SOL TARAF */}
-    <div>
+    <div className="relative text-center md:text-left">
 
       <motion.h1
         initial={{ opacity: 0, y: 30 }}
@@ -148,14 +148,15 @@ useEffect(() => {
           color: theme.text,
           fontFamily: "'Playfair Display', serif"
         }}
-        className="text-5xl md:text-7xl font-bold tracking-tight leading-tight"
+        className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-tight"
       >
         {siteData.hero.baslik}
       </motion.h1>
 
+      {/* GLOW FIX (mobilde küçültüldü ve ortalandı) */}
       <div
         style={{ background: theme.primary + "40" }}
-        className="absolute blur-[120px] w-[400px] h-[200px] left-0 top-10 rounded-full"
+        className="absolute blur-[80px] md:blur-[120px] w-[250px] md:w-[400px] h-[150px] md:h-[200px] left-1/2 -translate-x-1/2 md:left-0 md:translate-x-0 top-10 rounded-full"
       />
 
       <motion.p
@@ -163,7 +164,7 @@ useEffect(() => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.4, duration: 0.8 }}
         style={{ color: theme.text + "cc" }}
-        className="mt-6 text-lg md:text-xl leading-relaxed"
+        className="mt-5 md:mt-6 text-base sm:text-lg md:text-xl leading-relaxed max-w-xl mx-auto md:mx-0"
       >
         {siteData.hero.aciklama}<br />
         <span style={{ color: theme.primary }}>
@@ -175,13 +176,13 @@ useEffect(() => {
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.6, duration: 0.8 }}
-        className="mt-10 flex gap-4"
+        className="mt-8 md:mt-10 flex flex-col sm:flex-row gap-4 justify-center md:justify-start"
       >
 
         <a
           href={`tel:${siteData.iletisim.telefon}`}
           style={{ background: theme.primary, color: "#fff" }}
-          className="px-8 py-4 rounded-xl font-semibold shadow-lg hover:scale-105 transition"
+          className="px-6 py-3 md:px-8 md:py-4 rounded-xl font-semibold shadow-lg hover:scale-105 transition text-center"
         >
           {siteData.hero.buton1}
         </a>
@@ -192,7 +193,7 @@ useEffect(() => {
             border: `1px solid ${theme.primary}`,
             color: theme.primary
           }}
-          className="px-8 py-4 rounded-xl font-semibold hover:scale-105 transition"
+          className="px-6 py-3 md:px-8 md:py-4 rounded-xl font-semibold hover:scale-105 transition text-center"
         >
           {siteData.hero.buton2}
         </a>
@@ -206,12 +207,12 @@ useEffect(() => {
 
       <img
         src={siteData.hero.arkaPlan}
-        className="rounded-2xl shadow-2xl object-cover w-full h-[500px]"
+        className="rounded-2xl shadow-2xl object-cover w-full h-[400px] md:h-[500px]"
       />
 
       <div
         style={{ background: theme.glow }}
-        className="absolute -bottom-10 -right-10 w-[200px] h-[200px] blur-[120px] rounded-full"
+        className="absolute -bottom-10 -right-10 w-[150px] md:w-[200px] h-[150px] md:h-[200px] blur-[100px] md:blur-[120px] rounded-full"
       />
 
     </div>
@@ -222,20 +223,20 @@ useEffect(() => {
   <motion.div
     animate={{ y: [0, 10, 0] }}
     transition={{ repeat: Infinity, duration: 1.2 }}
-    className="absolute bottom-8 left-1/2 -translate-x-1/2 z-30"
+    className="absolute bottom-6 md:bottom-8 left-1/2 -translate-x-1/2 z-30"
   >
     <a href="#hizmetler" className="flex flex-col items-center group">
 
       <span
         style={{ color: theme.text }}
-        className="text-xs tracking-widest mb-2 opacity-70"
+        className="text-[10px] md:text-xs tracking-widest mb-2 opacity-70"
       >
         Kaydır
       </span>
 
       <svg
         style={{ color: theme.primary }}
-        className="w-8 h-8"
+        className="w-6 h-6 md:w-8 md:h-8"
         fill="none"
         stroke="currentColor"
         strokeWidth="2"
